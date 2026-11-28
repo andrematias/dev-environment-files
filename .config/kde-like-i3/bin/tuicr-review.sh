@@ -10,8 +10,18 @@
 set -euo pipefail
 
 dir="${1:-$PWD}"
-repo="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null || echo "$dir")"
+dir="${dir/#\~/$HOME}"
+if ! repo="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)"; then
+  echo "tuicr-review: $dir não é um repositório git (passe o caminho: /tuicr-review ~/projeto)" >&2
+  exit 1
+fi
+if [ -z "$(git -C "$repo" status --porcelain)" ]; then
+  echo "tuicr-review: $repo não tem alterações para revisar" >&2
+  exit 1
+fi
 started="$(date -u +%Y-%m-%dT%H:%M:%S)"
+# se o tuicr falhar, o painel fica aberto mostrando o erro
+TUICR="tuicr -w || { echo; echo 'tuicr falhou; Enter para fechar'; read -r _; }"
 
 konsole_split() {
   local svc="$KONSOLE_DBUS_SERVICE" win="$KONSOLE_DBUS_WINDOW" my="${KONSOLE_DBUS_SESSION##*/}"
@@ -35,7 +45,7 @@ konsole_split() {
   new="$(comm -13 <(echo "$before") <("${q[@]}" sessionList | sort -n) | head -1)"
   [ -n "$new" ] || return 1
 
-  if ! qdbus6 "$svc" "/Sessions/$new" runCommand " cd $(printf '%q' "$repo") && exec tuicr -w" 2>/dev/null; then
+  if ! qdbus6 "$svc" "/Sessions/$new" runCommand " cd $(printf '%q' "$repo") && $TUICR; exit" 2>/dev/null; then
     kill -HUP "$(qdbus6 "$svc" "/Sessions/$new" processId)" 2>/dev/null || true
     echo "tuicr-review: ative EnableSecuritySensitiveDBusAPI no konsolerc e reinicie o Konsole" >&2
     return 2
@@ -44,12 +54,12 @@ konsole_split() {
 }
 
 if [ -n "${TMUX:-}" ]; then
-  pane="$(tmux split-window -h -P -F '#{pane_id}' -c "$repo" "tuicr -w")"
+  pane="$(tmux split-window -h -P -F '#{pane_id}' -c "$repo" "$TUICR")"
   while tmux list-panes -a -F '#{pane_id}' | grep -qx "$pane"; do sleep 1; done
 elif [ -n "${KONSOLE_DBUS_SERVICE:-}" ] && [ -n "${KONSOLE_DBUS_SESSION:-}" ] && konsole_split; then
   :
 else
-  konsole --separate --workdir "$repo" -e tuicr -w
+  konsole --separate --workdir "$repo" -e bash -c "$TUICR"
 fi
 
 # sessão do tuicr deste repositório atualizada durante a revisão

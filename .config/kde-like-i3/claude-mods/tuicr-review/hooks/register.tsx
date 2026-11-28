@@ -52,8 +52,8 @@ export const register: Register = on => {
     )
   })
 
-  on('command.run', { command: 'tuicr-review' }, async $ => {
-    const cwd = await $.session.cwd()
+  on('command.run', { command: 'tuicr-review' }, async ($, e) => {
+    const cwd = e.args.trim() || (await $.session.cwd())
     void (async () => {
       let stdout = ''
       let stderr = ''
