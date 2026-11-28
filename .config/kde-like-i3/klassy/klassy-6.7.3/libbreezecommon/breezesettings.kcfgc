@@ -1,0 +1,10 @@
+File=breezesettingsdata.kcfg
+ClassName=InternalSettings
+Visibility=KLASSYCOMMON_EXPORT
+IncludeFiles=\"klassycommon_export.h\"
+NameSpace=Klassy
+Singleton=false
+Mutators=true
+GlobalEnums=false
+#Notifiers=AlwaysShow
+UseEnumTypes=false

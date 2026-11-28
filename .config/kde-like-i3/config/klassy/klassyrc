@@ -4,12 +4,17 @@ LockCloseButtonBehaviourActive=false
 LockCloseButtonBehaviourInactive=false
 ShowCloseBackgroundNormallyActive=true
 ShowCloseBackgroundNormallyInactive=false
-VaryColorCloseBackgroundActive=Opaque
+ShowCloseIconNormallyActive=false
+ShowCloseIconNormallyInactive=false
+VaryColorCloseBackgroundActive=No
 
 [ButtonColors]
+AdjustBackgroundColorOnPoorContrastActive=false
 ButtonBackgroundColorsActive=TitleBarTextNegativeClose
 ButtonBackgroundColorsInactive=TitleBarText
 ButtonBackgroundOpacityActive=100
+ButtonIconOpacityActive=0
+ButtonIconOpacityInactive=0
 CloseButtonIconColorActive=White
 LockButtonColorsActiveInactive=false
 
@@ -21,5 +26,6 @@ TitleBarTopMargin=0
 [Windeco]
 BoldTitle=false
 ButtonShape=ShapeSmallCircle
+IconSize=IconTiny
 RoundAllCornersWhenNoBorders=false
 WindowCornerRadius=0

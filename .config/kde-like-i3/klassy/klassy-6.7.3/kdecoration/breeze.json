@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Description": "Customizable window decorations for the Plasma Desktop",
+        "EnabledByDefault": true,
+        "Name": "Klassy"
+    },
+    "X-KDE-ConfigModule": "kcm_klassydecoration",
+    "org.kde.kdecoration3": {
+        "recommendedBorderSize": "Normal"
+    }
+}

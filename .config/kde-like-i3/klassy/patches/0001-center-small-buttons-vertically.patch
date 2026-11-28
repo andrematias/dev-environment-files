@@ -1,0 +1,14 @@
+# Centraliza verticalmente botões pequenos (círculo/quadrado) na barra de título.
+# Upstream alinha pela base da área do título, o que deixa o botão abaixo do centro
+# quando as margens da barra são pequenas.
+--- a/kdecoration/breezedecoration.cpp	2026-11-28 12:21:38.920849714 -0300
++++ b/kdecoration/breezedecoration.cpp	2026-11-28 12:21:38.922213333 -0300
+@@ -1033,7 +1033,7 @@
+     } else {
+         bHeightNormal = captionHeight + (isTopEdge() ? buttonTopMargin : 0);
+         // do not pixel grid snap icon offsets -- the icon gets snapped at the end anyway, and this keeps icons centred
+-        verticalIconOffsetNormal = (isTopEdge() ? buttonTopMargin : 0) + qreal(captionHeight - m_smallButtonPaddedSize);
++        verticalIconOffsetNormal = (isTopEdge() ? buttonTopMargin : 0) + qreal(captionHeight - m_smallButtonPaddedSize) / 2;
+ 
+         buttonSpacingLeft =
+             KDecoration3::snapToPixelGrid(m_x11Scale * (isRightToLeft() ? m_internalSettings->buttonSpacingRight() : m_internalSettings->buttonSpacingLeft()),

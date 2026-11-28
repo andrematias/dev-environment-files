@@ -1,0 +1,64 @@
+# Klassy (decoração de janela) compilada a partir do fonte versionado neste diretório,
+# com os patches de ./patches aplicados. Baseado no PKGBUILD do AUR (klassy 6.7.3-1),
+# apenas a parte Qt6.
+#
+# Fonte: https://github.com/paulmcauley/klassy/archive/refs/tags/v6.7.3.tar.gz
+#   sha256 a3e9b96723cda1b3c46d6f456d495e5e34d051940e6f71aa9a345e8fb850e1fb
+#   (extraído sem o diretório screenshots/, que não participa do build)
+#
+# Instalação: makepkg -si (o install.sh do kde-like-i3 faz isso)
+
+pkgname=klassy
+pkgver=6.7.3
+pkgrel=2
+pkgdesc='Klassy window decoration (fonte local com patches do kde-like-i3)'
+arch=(x86_64)
+url="https://github.com/paulmcauley/klassy"
+license=('GPL-2.0-only AND GPL-3.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT')
+replaces=(classik)
+depends=(breeze-icons
+         hicolor-icon-theme
+         frameworkintegration
+         gcc-libs
+         glibc
+         kcmutils
+         kcolorscheme
+         kconfig
+         kcoreaddons
+         kdecoration
+         kguiaddons
+         ki18n
+         kiconthemes
+         kwidgetsaddons
+         kwindowsystem
+         qt6-base
+         qt6-declarative
+         qt6-svg
+         xdg-utils)
+makedepends=(extra-cmake-modules)
+source=()
+sha256sums=()
+
+_srcname="${pkgname}-${pkgver}"
+
+prepare() {
+  rm -rf "${srcdir:?}/${_srcname}"
+  cp -a "${startdir}/${_srcname}" "${srcdir}/"
+  cd "${srcdir}/${_srcname}"
+  for p in "${startdir}"/patches/*.patch; do
+    echo "aplicando $(basename "$p")"
+    patch -p1 < "$p"
+  done
+}
+
+build() {
+  cmake -B build -S "${_srcname}" \
+    -DBUILD_TESTING=OFF \
+    -DBUILD_QT5=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+  install -Dm644 "${_srcname}/LICENSES/MIT.txt" "${pkgdir}/usr/share/licenses/${pkgname}/MIT.txt"
+}

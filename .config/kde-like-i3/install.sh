@@ -2,7 +2,7 @@
 # KDE Plasma 6 com comportamento de i3 (Polonium + atalhos Alt).
 # Cria symlinks dos arquivos deste diretório para ~/.config e ~/.local/share.
 # Arquivos existentes que não são links são salvos como <arquivo>.bak-<data>.
-# Requer a decoração Klassy: yay -S klassy
+# Compila e instala a decoração Klassy a partir de ./klassy (fonte + patches); pede sudo.
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
@@ -23,5 +23,15 @@ for f in "$SRC"/config/*; do
   link "$f" "$HOME/.config/$(basename "$f")"
 done
 link "$SRC/kwin-scripts/polonium" "$HOME/.local/share/kwin/scripts/polonium"
+
+# Klassy com patches locais
+KLASSY_VER="$(cd "$SRC/klassy" && bash -c 'source PKGBUILD; echo "$pkgver-$pkgrel"')"
+if [ "$(pacman -Q klassy 2>/dev/null | awk '{print $2}')" != "$KLASSY_VER" ]; then
+  BUILD="$(mktemp -d)"
+  (cd "$SRC/klassy" && BUILDDIR="$BUILD" PKGDEST="$BUILD" SRCDEST="$BUILD" makepkg -si --noconfirm)
+  rm -rf "$BUILD"
+else
+  echo "klassy $KLASSY_VER já instalada"
+fi
 
 echo "Faça logout/login para o KWin e o kglobalaccel recarregarem tudo."
