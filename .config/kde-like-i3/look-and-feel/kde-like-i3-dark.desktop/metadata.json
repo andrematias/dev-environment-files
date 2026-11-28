@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "kde-like-i3"
+            }
+        ],
+        "Category": "",
+        "Description": "Breeze escuro com decoração Klassy",
+        "Id": "kde-like-i3-dark.desktop",
+        "License": "GPLv2+",
+        "Name": "kde-like-i3 Dark"
+    }
+}
