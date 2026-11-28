@@ -22,11 +22,5 @@ for f in "$SRC"/config/*; do
   link "$f" "$HOME/.config/$(basename "$f")"
 done
 link "$SRC/kwin-scripts/polonium" "$HOME/.local/share/kwin/scripts/polonium"
-for f in "$SRC"/color-schemes/*; do
-  link "$f" "$HOME/.local/share/color-schemes/$(basename "$f")"
-done
-
-# esquema com a cor de foco do i3 (#ad3c03); fica gravado no kdeglobals
-plasma-apply-colorscheme BreezeLightI3 || true
 
 echo "Faça logout/login para o KWin e o kglobalaccel recarregarem tudo."
