@@ -80,7 +80,12 @@ mods = "Control"
 [[keyboard.bindings]]
 key = "Return"
 mods = "Shift"
-chars = "\u001b[13;2u"
+chars = "\u001B\r"
+
+[[keyboard.bindings]]
+key = "I"
+mods = "Control"
+chars = "\u001b[105;5u"
 
 [[mouse.bindings]]
 action = "PasteSelection"

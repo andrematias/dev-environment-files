@@ -2,63 +2,41 @@
   "$schema": "https://opencode.ai/config.json",
   "formatter": false,
   "permission": {
-    "edit": "ask",
-    "bash": "ask",
+    "external_directory": {
+      "~/projects/**": "allow"
+    }
   },
   "mcp": {
-    "bitbucket": {
-      "command": [
-        "npx",
-        "-y",
-        "@aashari/mcp-server-atlassian-bitbucket"
-      ],
-      "environment": {
-        "ATLASSIAN_API_TOKEN": "xxx",
-        "ATLASSIAN_USER_EMAIL": "andre.matias@mutant.com.br",
-        "BITBUCKET_DEFAULT_WORKSPACE": "unearsa"
-      },
-      "type": "local"
+    "servers": {
+      "couple-wallet": {
+        "type": "local",
+        "command": [
+          "/home/andrematias/.local/bin/couple-wallet",
+          "mcp"
+        ]
+      }
     },
-    "intellij": {
-      "command": [
-        "/opt/intellij-idea-ultimate-edition/jbr/bin/java",
-        "-classpath",
-        "/opt/intellij-idea-ultimate-edition/plugins/mcpserver/lib/mcpserver-frontend.jar:/opt/intellij-idea-ultimate-edition/lib/util-8.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.ktor.client.cio.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.ktor.client.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.ktor.network.tls.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.ktor.io.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.ktor.utils.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.kotlinx.io.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.kotlinx.serialization.core.jar:/opt/intellij-idea-ultimate-edition/lib/module-intellij.libraries.kotlinx.serialization.json.jar",
-        "com.intellij.mcpserver.stdio.McpStdioRunnerKt"
-      ],
-      "environment": {
-        "IJ_MCP_SERVER_PORT": "64343"
-      },
-      "type": "local"
-    },
-    "jira": {
-      "type": "remote",
-      "url": "https://mcp.atlassian.com/v1/mcp"
-    },
-    "pycharm": {
-      "command": [
-        "/opt/pycharm/jbr/bin/java",
-        "-classpath",
-        "/opt/pycharm/plugins/mcpserver/lib/mcpserver-frontend.jar:/opt/pycharm/lib/util-8.jar:/opt/pycharm/lib/module-intellij.libraries.ktor.client.cio.jar:/opt/pycharm/lib/module-intellij.libraries.ktor.client.jar:/opt/pycharm/lib/module-intellij.libraries.ktor.network.tls.jar:/opt/pycharm/lib/module-intellij.libraries.ktor.io.jar:/opt/pycharm/lib/module-intellij.libraries.ktor.utils.jar:/opt/pycharm/lib/module-intellij.libraries.kotlinx.io.jar:/opt/pycharm/lib/module-intellij.libraries.kotlinx.serialization.core.jar:/opt/pycharm/lib/module-intellij.libraries.kotlinx.serialization.json.jar",
-        "com.intellij.mcpserver.stdio.McpStdioRunnerKt"
-      ],
-      "environment": {
-        "IJ_MCP_SERVER_PORT": "64342"
-      },
-      "type": "local"
-    }
   },
   "provider": {
     "ollama": {
       "models": {
-        "gemma4:26b": {
-          "name": "gemma4:26b"
+        "codellama:latest": {
+          "name": "Code Llama",
+          "tool_call": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 16384, "output": 4096 }
         },
-        "qwen2.5-coder:7b": {
-          "name": "Qwen 2.5 Coder"
+        "phi4:latest": {
+          "name": "Phi-4",
+          "tool_call": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 16384, "output": 4096 }
         },
-        "qwen3.5:35b-a3b-coding-nvfp4": {
-          "name": "qwen3.5:35b MLX"
+        "phi4-mini:latest": {
+          "name": "Phi-4 mini",
+          "tool_call": true,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 131072, "output": 8192 }
         }
       },
       "name": "Ollama",

@@ -17,3 +17,4 @@ vim.opt.textwidth = 100
 
 vim.opt.wrap = false
 vim.opt.sidescrolloff = 0
+vim.opt.spell = false

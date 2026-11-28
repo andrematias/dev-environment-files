@@ -1,2 +1,5 @@
 .config/nvim/.DS_Store
 .DS_Store
+
+# segredo local do opencode
+.config/opencode/service.json
