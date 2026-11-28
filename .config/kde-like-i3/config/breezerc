@@ -1,6 +1,7 @@
 [Common]
 OutlineCloseButton=true
 OutlineIntensity=OutlineOff
+RoundedCorners=false
 ShadowSize=ShadowSmall
 
 [Windeco]

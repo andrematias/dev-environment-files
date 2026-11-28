@@ -2,6 +2,7 @@
 # KDE Plasma 6 com comportamento de i3 (Polonium + atalhos Alt).
 # Cria symlinks dos arquivos deste diretório para ~/.config e ~/.local/share.
 # Arquivos existentes que não são links são salvos como <arquivo>.bak-<data>.
+# Requer a decoração Klassy: yay -S klassy
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
