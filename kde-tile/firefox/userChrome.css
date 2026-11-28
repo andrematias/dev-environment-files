@@ -1,0 +1,72 @@
+/* kde-tile: Firefox sem cantos arredondados e com as abas na altura da barra de título do KDE.
+   17px = barra do Klassy medida no KWin (clientGeometry.y - frameGeometry.y); mude aqui se o tema mudar.
+   As cores vêm do tema "Sistema" do Firefox, que segue o esquema de cores do KDE (via GTK). */
+
+:root {
+  --kdetile-bar-height: 17px;
+
+  --tab-min-height: var(--kdetile-bar-height) !important;
+  --tab-block-margin: 0 !important;
+  --tab-border-radius: 0 !important;
+  --tab-shadow-max-size: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-circle: 0 !important;
+}
+
+/* nada arredondado na interface (barra de endereço, menus, painéis, botões) */
+#navigator-toolbox *,
+#nav-bar *,
+menupopup, panel, panelview, .panel-arrowcontent {
+  border-radius: 0 !important;
+}
+
+/* abas retas, coladas, sem sombra, na altura da barra de título */
+#TabsToolbar,
+#TabsToolbar-customization-target,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox,
+.tabbrowser-tab {
+  min-height: var(--kdetile-bar-height) !important;
+  max-height: var(--kdetile-bar-height) !important;
+}
+.tabbrowser-tab {
+  padding-inline: 0 !important;
+}
+.tab-background {
+  margin-block: 0 !important;
+  box-shadow: none !important;
+}
+.tab-content {
+  padding-inline: 6px !important;
+}
+
+/* sem o botão de busca/lista de abas no canto direito (a busca continua no Ctrl+Shift+A) */
+#alltabs-button {
+  display: none !important;
+}
+
+/* barra de navegação: só voltar, avançar, barra de endereço e menu principal (downloads: Ctrl+Shift+Y) */
+#nav-bar-customization-target > :not(#back-button, #forward-button, #urlbar-container),
+#nav-bar > :not(#nav-bar-customization-target, #PanelUI-button) {
+  display: none !important;
+}
+
+/* sem o seletor de buscador na barra de endereço (usa sempre o padrão, Google) */
+#urlbar .searchmode-switcher {
+  display: none !important;
+}
+
+/* botões da barra de abas (nova aba, lista de abas) cabem nos 17px */
+#TabsToolbar .toolbarbutton-1 {
+  padding-block: 0 !important;
+  --toolbarbutton-inner-padding: 0 4px !important;
+}
+#TabsToolbar .toolbarbutton-1 > .toolbarbutton-icon,
+#TabsToolbar .toolbarbutton-1 > .toolbarbutton-badge-stack {
+  padding: 0 4px !important;
+  height: var(--kdetile-bar-height) !important;
+  width: auto !important;
+}
