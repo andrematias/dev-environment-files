@@ -1,0 +1,9 @@
+[Common]
+OutlineCloseButton=true
+OutlineIntensity=OutlineOff
+ShadowSize=ShadowSmall
+
+[Windeco]
+ButtonSize=ButtonSmall
+DrawBorderOnMaximizedWindows=true
+TitleAlignment=AlignLeft
