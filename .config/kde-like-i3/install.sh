@@ -35,7 +35,7 @@ kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --no
 # Konsole troca de perfil junto com o claro/escuro do sistema
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key SyncProfileWithSystemTheme true
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key LightThemeProfile "Gruvbox Light"
-kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "OneDark Darker"
+kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "Gruvbox Dark"
 
 # nvim: watcher que envia SIGUSR1 aos nvim abertos quando o esquema de cores muda
 link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-like-i3-theme-watch"

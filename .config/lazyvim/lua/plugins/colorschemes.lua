@@ -3,29 +3,9 @@ return {
   {
     "ellisonleao/gruvbox.nvim",
     lazy = true,
-  },
-
-  -- INFO: onedark
-  {
-    "navarasu/onedark.nvim",
-    priority = 1000,
-    config = function()
-      require("onedark").setup({
-        style = "darker",
-      })
-      -- require("onedark").load()
-    end,
-  },
-
-  -- INFO: darkplus
-  { "martinsione/darkplus.nvim" },
-
-  --INFO: catppuccin
-  {
-    "catppuccin/nvim",
     init = function()
       -- segue o claro/escuro do KDE: lê o esquema de cores do sistema e ajusta 'background'
-      -- (o catppuccin com flavour "auto" troca entre latte e mocha). Atualiza ao iniciar,
+      -- (o gruvbox usa a variante clara ou escura conforme 'background'). Atualiza ao iniciar,
       -- ao ganhar foco e ao receber SIGUSR1 (enviado pelo kde-like-i3-theme-watch).
       local function sync_background()
         if vim.fn.executable("kreadconfig6") == 0 then
@@ -47,9 +27,29 @@ return {
         end,
       })
     end,
+  },
+
+  -- INFO: onedark
+  {
+    "navarasu/onedark.nvim",
+    priority = 1000,
+    config = function()
+      require("onedark").setup({
+        style = "darker",
+      })
+      -- require("onedark").load()
+    end,
+  },
+
+  -- INFO: darkplus
+  { "martinsione/darkplus.nvim" },
+
+  --INFO: catppuccin
+  {
+    "catppuccin/nvim",
     config = function()
       require("catppuccin").setup({
-        flavour = "auto", -- segue 'background': light = latte, dark = mocha
+        flavour = "mocha", -- latte, frappe, macchiato, mocha
         background = {
           light = "latte",
           dark = "mocha",
@@ -123,7 +123,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin-nvim",
+      colorscheme = "gruvbox",
     },
   },
 }
