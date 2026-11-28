@@ -51,6 +51,16 @@ link "$SRC/systemd/kde-like-i3-theme-watch.service" "$HOME/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now kde-like-i3-theme-watch.service
 
+# Claude Code: edições como linha curta e /review abrindo o tuicr à direita
+link "$SRC/bin/tuicr-review.sh" "$HOME/.local/bin/kde-like-i3-tuicr-review"
+# split nativo do Konsole roda o tuicr com runCommand, que exige esta opção (reiniciar o Konsole)
+kwriteconfig6 --file konsolerc --group KonsoleWindow --key EnableSecuritySensitiveDBusAPI true
+CLAUDE_SETTINGS="$HOME/.claude/settings.json"
+[ -f "$CLAUDE_SETTINGS" ] || echo '{}' > "$CLAUDE_SETTINGS"
+tmp="$(mktemp)"
+jq --arg d "$SRC/claude-mods/tuicr-review" \
+  '.env = ((.env // {}) + {CLAUDE_CODE_PLUGIN_DIRS: $d})' "$CLAUDE_SETTINGS" > "$tmp" && mv "$tmp" "$CLAUDE_SETTINGS"
+
 # atividade atual definida: sem ela o Polonium não aplica o layout (workspace.currentActivity vazio)
 ACT="$(qdbus6 org.kde.ActivityManager /ActivityManager/Activities CurrentActivity 2>/dev/null || true)"
 if [ -z "$ACT" ]; then
