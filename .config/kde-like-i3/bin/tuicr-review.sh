@@ -6,6 +6,7 @@
 #     em [KonsoleWindow] do konsolerc, para o runCommand)
 #   - fora dos dois: janela nova do Konsole
 # Uso: tuicr-review.sh [diretório]
+# Chamado pelo comando /tuicr-review da extensão claude-mods/tuicr-review.
 set -euo pipefail
 
 dir="${1:-$PWD}"

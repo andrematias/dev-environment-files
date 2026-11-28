@@ -1,7 +1,7 @@
 import type { Register } from 'claude-code'
 
 // Edições do Claude aparecem como uma linha curta (arquivo e +/−) em vez do diff inline;
-// /review abre o tuicr num painel à direita (tmux ou split nativo do Konsole) e, quando
+// /tuicr-review abre o tuicr num painel à direita (tmux ou split nativo do Konsole) e, quando
 // ele fecha, manda os comentários da revisão para o Claude tratar.
 
 const EDIT_TOOLS = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit'])
@@ -30,7 +30,7 @@ type Review = { repo: string; session: string | null; comments: readonly unknown
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'review',
+      name: 'tuicr-review',
       description: 'Revisar as alterações no tuicr (painel à direita); os comentários voltam para o Claude',
     })
     return next(e)
@@ -47,12 +47,12 @@ export const register: Register = on => {
     const { Text } = $.ui.resolve(e)
     return (
       <Text dimColor>
-        +{changes.added} −{changes.removed} · /review para revisar no tuicr
+        +{changes.added} −{changes.removed} · /tuicr-review para revisar
       </Text>
     )
   })
 
-  on('command.run', { command: 'review' }, async $ => {
+  on('command.run', { command: 'tuicr-review' }, async $ => {
     const cwd = await $.session.cwd()
     void (async () => {
       let stdout = ''
