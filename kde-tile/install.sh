@@ -45,6 +45,23 @@ link "$SRC/fontconfig/50-kde-tile.conf" "$HOME/.config/fontconfig/conf.d/50-kde-
 fc-cache -f >/dev/null 2>&1 || true
 "$SRC/bin/apply-fonts.sh"
 
+# Firefox: userChrome.css + user.js em todos os perfis (abas retas na altura da barra do Klassy).
+# As cores vêm do tema GTK; o kde-gtk-config mantém o Breeze GTK com o esquema de cores do KDE.
+pacman -Q kde-gtk-config >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm kde-gtk-config
+qdbus6 org.kde.kded6 /kded org.kde.kded6.loadModule gtkconfig >/dev/null 2>&1 || true
+qdbus6 org.kde.GtkConfig /GtkConfig org.kde.GtkConfig.setGtkTheme Breeze >/dev/null 2>&1 ||
+  echo "aviso: tema GTK não aplicado; escolha Breeze em Estilo de aplicativos GNOME/GTK"
+FF="$HOME/.mozilla/firefox"
+if [ -f "$FF/profiles.ini" ]; then
+  while IFS= read -r p; do
+    case "$p" in /*) ;; *) p="$FF/$p" ;; esac
+    link "$SRC/firefox/userChrome.css" "$p/chrome/userChrome.css"
+    link "$SRC/firefox/user.js" "$p/user.js"
+  done < <(sed -n 's/^Path=//p' "$FF/profiles.ini")
+else
+  echo "aviso: Firefox sem perfis; abra-o uma vez e rode o install.sh de novo"
+fi
+
 # nvim: watcher que envia SIGUSR1 aos nvim abertos quando o esquema de cores muda
 link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-tile-theme-watch"
 link "$SRC/systemd/kde-tile-theme-watch.service" "$HOME/.config/systemd/user/kde-tile-theme-watch.service"
