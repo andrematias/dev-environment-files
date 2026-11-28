@@ -33,6 +33,9 @@ link "$SRC/konsole" "$HOME/.local/share/konsole"
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-tile-light.desktop
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel kde-tile-dark.desktop
 kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --notify
+# papel de parede com variante clara (images/) e escura (images_dark/); o Plasma troca sozinho
+link "$SRC/wallpapers/kde-tile" "$HOME/.local/share/wallpapers/kde-tile"
+plasma-apply-wallpaperimage "$HOME/.local/share/wallpapers/kde-tile" || echo "aviso: papel de parede não aplicado"
 
 # Konsole troca de perfil junto com o claro/escuro do sistema
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key SyncProfileWithSystemTheme true
@@ -62,11 +65,12 @@ else
   echo "aviso: Firefox sem perfis; abra-o uma vez e rode o install.sh de novo"
 fi
 
-# nvim: watcher que envia SIGUSR1 aos nvim abertos quando o esquema de cores muda
+# watcher da troca claro/escuro: avisa os nvim (SIGUSR1) e troca o fundo do sddm
 link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-tile-theme-watch"
 link "$SRC/systemd/kde-tile-theme-watch.service" "$HOME/.config/systemd/user/kde-tile-theme-watch.service"
 systemctl --user daemon-reload
-systemctl --user enable --now kde-tile-theme-watch.service
+systemctl --user enable kde-tile-theme-watch.service
+systemctl --user restart kde-tile-theme-watch.service
 
 # Claude Code: edições como linha curta e /review abrindo o tuicr à direita
 link "$SRC/bin/tuicr-review.sh" "$HOME/.local/bin/kde-tile-tuicr-review"
@@ -91,6 +95,25 @@ if [ -n "$ACT" ]; then
 else
   echo "aviso: nenhuma atividade encontrada; o Polonium pode não organizar as janelas"
 fi
+
+# login: SDDM (Breeze) no lugar do Plasma Login Manager, com o mesmo fundo do desktop
+pacman -Q sddm sddm-kcm >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm sddm sddm-kcm
+# só desabilita: parar o serviço agora derrubaria a sessão atual
+if pacman -Q plasma-login-manager >/dev/null 2>&1; then
+  sudo systemctl disable plasmalogin.service
+  sudo pacman -Rns --noconfirm plasma-login-manager
+fi
+sudo systemctl enable -f sddm.service
+# o sddm não lê a home do usuário: as duas variantes do papel de parede vão para o tema e o
+# theme.conf.user fica do usuário para o kde-tile-theme-watch trocar o fundo sem sudo
+THEME=/usr/share/sddm/themes/breeze
+WP="$SRC/wallpapers/kde-tile/contents"
+sudo install -m644 "$WP"/images/*.png "$THEME/kde-tile-light.png"
+sudo install -m644 "$WP"/images_dark/*.png "$THEME/kde-tile-dark.png"
+sudo touch "$THEME/theme.conf.user"
+sudo chown "$USER" "$THEME/theme.conf.user"
+sudo chmod 644 "$THEME/theme.conf.user"
+"$HOME/.local/bin/kde-tile-theme-watch" --sddm-only
 
 # Klassy com patches locais
 KLASSY_VER="$(cd "$SRC/klassy" && bash -c 'source PKGBUILD; echo "$pkgver-$pkgrel"')"

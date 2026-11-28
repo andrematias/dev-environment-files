@@ -723,6 +723,14 @@ var HalfEngine = class {
       this.placeWindow(window, tile, direction);
       return;
     }
+    // kde-tile: com keepMaster, a janela nova vira master e a master antiga vai para o topo da pilha
+    if (this.settings.keepMaster) {
+      const [master, stack] = this.settings.swapInsertSide ? [this.side2, this.side1] : [this.side1, this.side2];
+      const old = master.pop();
+      if (old !== void 0) stack.unshift(old);
+      master.push(new WindowBox(window));
+      return;
+    }
     if (!this.settings.swapInsertSide) {
       if (this.side1.length == 0) {
         this.side1.push(new WindowBox(window));

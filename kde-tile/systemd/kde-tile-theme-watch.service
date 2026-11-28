@@ -1,5 +1,5 @@
 [Unit]
-Description=kde-tile: avisa o nvim da troca claro/escuro do KDE
+Description=kde-tile: troca claro/escuro (avisa o nvim e troca o fundo do sddm)
 PartOf=graphical-session.target
 After=graphical-session.target
 
