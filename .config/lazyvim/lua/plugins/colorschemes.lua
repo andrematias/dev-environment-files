@@ -23,9 +23,33 @@ return {
   --INFO: catppuccin
   {
     "catppuccin/nvim",
+    init = function()
+      -- segue o claro/escuro do KDE: lê o esquema de cores do sistema e ajusta 'background'
+      -- (o catppuccin com flavour "auto" troca entre latte e mocha). Atualiza ao iniciar,
+      -- ao ganhar foco e ao receber SIGUSR1 (enviado pelo kde-like-i3-theme-watch).
+      local function sync_background()
+        if vim.fn.executable("kreadconfig6") == 0 then
+          return
+        end
+        local scheme = vim.fn.system({ "kreadconfig6", "--file", "kdeglobals", "--group", "General", "--key", "ColorScheme" })
+        local bg = scheme:lower():find("dark") and "dark" or "light"
+        if vim.o.background ~= bg then
+          vim.o.background = bg
+        end
+      end
+      local group = vim.api.nvim_create_augroup("kde_system_theme", { clear = true })
+      vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained" }, { group = group, callback = sync_background })
+      vim.api.nvim_create_autocmd("Signal", {
+        group = group,
+        pattern = "SIGUSR1",
+        callback = function()
+          vim.schedule(sync_background)
+        end,
+      })
+    end,
     config = function()
       require("catppuccin").setup({
-        flavour = "mocha", -- latte, frappe, macchiato, mocha
+        flavour = "auto", -- segue 'background': light = latte, dark = mocha
         background = {
           light = "latte",
           dark = "mocha",

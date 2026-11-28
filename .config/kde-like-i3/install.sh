@@ -32,6 +32,17 @@ kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-li
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel kde-like-i3-dark.desktop
 kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --notify
 
+# Konsole troca de perfil junto com o claro/escuro do sistema
+kwriteconfig6 --file konsolerc --group LightDarkTheme --key SyncProfileWithSystemTheme true
+kwriteconfig6 --file konsolerc --group LightDarkTheme --key LightThemeProfile "Gruvbox Light"
+kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "OneDark Darker"
+
+# nvim: watcher que envia SIGUSR1 aos nvim abertos quando o esquema de cores muda
+link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-like-i3-theme-watch"
+link "$SRC/systemd/kde-like-i3-theme-watch.service" "$HOME/.config/systemd/user/kde-like-i3-theme-watch.service"
+systemctl --user daemon-reload
+systemctl --user enable --now kde-like-i3-theme-watch.service
+
 # atividade atual definida: sem ela o Polonium não aplica o layout (workspace.currentActivity vazio)
 ACT="$(qdbus6 org.kde.ActivityManager /ActivityManager/Activities CurrentActivity 2>/dev/null || true)"
 if [ -z "$ACT" ]; then

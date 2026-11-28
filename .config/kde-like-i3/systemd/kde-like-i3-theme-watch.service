@@ -1,0 +1,11 @@
+[Unit]
+Description=kde-like-i3: avisa o nvim da troca claro/escuro do KDE
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/kde-like-i3-theme-watch
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
