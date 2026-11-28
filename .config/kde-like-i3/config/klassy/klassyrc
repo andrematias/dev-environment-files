@@ -19,8 +19,10 @@ CloseButtonIconColorActive=White
 LockButtonColorsActiveInactive=false
 
 [TitleBarSpacing]
+LockTitleBarLeftRightMargins=false
 TitleAlignment=AlignLeft
 TitleBarBottomMargin=0
+TitleBarRightMargin=4
 TitleBarTopMargin=0
 
 [Windeco]
