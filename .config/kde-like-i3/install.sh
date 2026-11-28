@@ -36,10 +36,10 @@ kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --no
 
 # Konsole troca de perfil junto com o claro/escuro do sistema
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key SyncProfileWithSystemTheme true
-kwriteconfig6 --file konsolerc --group LightDarkTheme --key LightThemeProfile "Gruvbox Light"
-kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "Gruvbox Dark"
+kwriteconfig6 --file konsolerc --group LightDarkTheme --key LightThemeProfile "VS Code Light"
+kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "VS Code Dark"
 
-# mesma fonte e tamanho em todo o sistema (KDE, GTK, Konsole, fontconfig)
+# mesma fonte e tamanho em todo o sistema (KDE, GTK, fontconfig; Konsole usa o perfil)
 pacman -Q ttf-iosevkaterm-nerd >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm ttf-iosevkaterm-nerd
 link "$SRC/fontconfig/50-kde-like-i3.conf" "$HOME/.config/fontconfig/conf.d/50-kde-like-i3.conf"
 fc-cache -f >/dev/null 2>&1 || true

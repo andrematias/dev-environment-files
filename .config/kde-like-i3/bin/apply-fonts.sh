@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Mesma fonte e tamanho em todo o sistema: KDE (interface, títulos, mono), Konsole e fontconfig.
+# Mesma fonte e tamanho em todo o sistema: KDE (interface, títulos, mono), GTK e fontconfig.
+# O Konsole fica de fora: os perfis versionados em konsole/ têm tamanho próprio.
 # Uso: apply-fonts.sh [família] [tamanho]
 set -euo pipefail
 FAMILY="${1:-IosevkaTerm Nerd Font}"
-SIZE="${2:-13}"
+SIZE="${2:-10}"
 MONO="$FAMILY Mono"
 qfont() { echo "$1,$SIZE,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"; }
 
@@ -23,12 +24,6 @@ fi
 for v in 3.0 4.0; do
   mkdir -p "$HOME/.config/gtk-$v"
   kwriteconfig6 --file "$HOME/.config/gtk-$v/settings.ini" --group Settings --key gtk-font-name "$FAMILY $SIZE"
-done
-
-# perfis do Konsole (nvim herda do terminal)
-for p in "$HOME"/.local/share/konsole/*.profile; do
-  [ -e "$p" ] || continue
-  kwriteconfig6 --file "$p" --group Appearance --key Font "$(qfont "$MONO")"
 done
 
 echo "fontes: $FAMILY $SIZE (mono: $MONO)"
