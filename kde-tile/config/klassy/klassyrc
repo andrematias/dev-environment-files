@@ -19,7 +19,7 @@ CloseButtonIconColorActive=White
 LockButtonColorsActiveInactive=false
 
 [Global]
-LookAndFeelSet=kde-like-i3-light.desktop
+LookAndFeelSet=kde-tile-light.desktop
 
 [TitleBarSpacing]
 LockTitleBarLeftRightMargins=false

@@ -3,13 +3,13 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "kde-like-i3"
+                "Name": "kde-tile"
             }
         ],
         "Category": "",
         "Description": "Breeze escuro com decoração Klassy",
-        "Id": "kde-like-i3-dark.desktop",
+        "Id": "kde-tile-dark.desktop",
         "License": "GPLv2+",
-        "Name": "kde-like-i3 Dark"
+        "Name": "kde-tile Dark"
     }
 }

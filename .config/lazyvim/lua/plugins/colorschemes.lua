@@ -6,7 +6,7 @@ return {
     init = function()
       -- segue o claro/escuro do KDE: lê o esquema de cores do sistema e ajusta 'background'
       -- (o gruvbox usa a variante clara ou escura conforme 'background'). Atualiza ao iniciar,
-      -- ao ganhar foco e ao receber SIGUSR1 (enviado pelo kde-like-i3-theme-watch).
+      -- ao ganhar foco e ao receber SIGUSR1 (enviado pelo kde-tile-theme-watch).
       local function sync_background()
         if vim.fn.executable("kreadconfig6") == 0 then
           return

@@ -5,7 +5,7 @@ import type { Register } from 'claude-code'
 // ele fecha, manda os comentários da revisão para o Claude tratar.
 
 const EDIT_TOOLS = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit'])
-const SCRIPT = '~/.local/bin/kde-like-i3-tuicr-review'
+const SCRIPT = '~/.local/bin/kde-tile-tuicr-review'
 
 type Hunk = { lines: readonly string[] }
 

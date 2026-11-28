@@ -30,8 +30,8 @@ done
 link "$SRC/konsole" "$HOME/.local/share/konsole"
 
 # claro/escuro automático usando os temas globais com Klassy (o Breeze trocaria a decoração)
-kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-like-i3-light.desktop
-kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel kde-like-i3-dark.desktop
+kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-tile-light.desktop
+kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel kde-tile-dark.desktop
 kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --notify
 
 # Konsole troca de perfil junto com o claro/escuro do sistema
@@ -41,18 +41,18 @@ kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "VS
 
 # mesma fonte e tamanho em todo o sistema (KDE, GTK, fontconfig; Konsole usa o perfil)
 pacman -Q ttf-iosevkaterm-nerd >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm ttf-iosevkaterm-nerd
-link "$SRC/fontconfig/50-kde-like-i3.conf" "$HOME/.config/fontconfig/conf.d/50-kde-like-i3.conf"
+link "$SRC/fontconfig/50-kde-tile.conf" "$HOME/.config/fontconfig/conf.d/50-kde-tile.conf"
 fc-cache -f >/dev/null 2>&1 || true
 "$SRC/bin/apply-fonts.sh"
 
 # nvim: watcher que envia SIGUSR1 aos nvim abertos quando o esquema de cores muda
-link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-like-i3-theme-watch"
-link "$SRC/systemd/kde-like-i3-theme-watch.service" "$HOME/.config/systemd/user/kde-like-i3-theme-watch.service"
+link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-tile-theme-watch"
+link "$SRC/systemd/kde-tile-theme-watch.service" "$HOME/.config/systemd/user/kde-tile-theme-watch.service"
 systemctl --user daemon-reload
-systemctl --user enable --now kde-like-i3-theme-watch.service
+systemctl --user enable --now kde-tile-theme-watch.service
 
 # Claude Code: edições como linha curta e /review abrindo o tuicr à direita
-link "$SRC/bin/tuicr-review.sh" "$HOME/.local/bin/kde-like-i3-tuicr-review"
+link "$SRC/bin/tuicr-review.sh" "$HOME/.local/bin/kde-tile-tuicr-review"
 # split nativo do Konsole roda o tuicr com runCommand, que exige esta opção (reiniciar o Konsole)
 kwriteconfig6 --file konsolerc --group KonsoleWindow --key EnableSecuritySensitiveDBusAPI true
 CLAUDE_SETTINGS="$HOME/.claude/settings.json"

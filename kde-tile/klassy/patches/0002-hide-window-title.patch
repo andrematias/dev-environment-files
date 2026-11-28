@@ -6,7 +6,7 @@
      const QString caption = painter->fontMetrics().elidedText(c->caption(), Qt::ElideMiddle, maxCaptionRectangle.width());
      QRectF captionBoundingRect;
 -    painter->drawText(maxCaptionRectangle, alignment | Qt::TextSingleLine, caption, &captionBoundingRect);
-+    // kde-like-i3: título da janela não é desenhado
++    // kde-tile: título da janela não é desenhado
 +    Q_UNUSED(caption);
  
      // draw underline

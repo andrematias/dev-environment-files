@@ -6,12 +6,12 @@
 #   sha256 a3e9b96723cda1b3c46d6f456d495e5e34d051940e6f71aa9a345e8fb850e1fb
 #   (extraído sem o diretório screenshots/, que não participa do build)
 #
-# Instalação: makepkg -si (o install.sh do kde-like-i3 faz isso)
+# Instalação: makepkg -si (o install.sh do kde-tile faz isso)
 
 pkgname=klassy
 pkgver=6.7.3
 pkgrel=3
-pkgdesc='Klassy window decoration (fonte local com patches do kde-like-i3)'
+pkgdesc='Klassy window decoration (fonte local com patches do kde-tile)'
 arch=(x86_64)
 url="https://github.com/paulmcauley/klassy"
 license=('GPL-2.0-only AND GPL-3.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT')
