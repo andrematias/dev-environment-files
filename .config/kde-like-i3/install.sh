@@ -32,6 +32,20 @@ kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-li
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel kde-like-i3-dark.desktop
 kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --notify
 
+# atividade atual definida: sem ela o Polonium não aplica o layout (workspace.currentActivity vazio)
+ACT="$(qdbus6 org.kde.ActivityManager /ActivityManager/Activities CurrentActivity 2>/dev/null || true)"
+if [ -z "$ACT" ]; then
+  ACT="$(qdbus6 org.kde.ActivityManager /ActivityManager/Activities ListActivities 2>/dev/null | head -1 || true)"
+  [ -z "$ACT" ] && ACT="$(awk -F= '/^\[activities\]/{f=1;next} /^\[/{f=0} f&&NF{print $1;exit}' "$HOME/.config/kactivitymanagerdrc" 2>/dev/null || true)"
+  [ -n "$ACT" ] && qdbus6 org.kde.ActivityManager /ActivityManager/Activities SetCurrentActivity "$ACT" >/dev/null 2>&1 || true
+fi
+if [ -n "$ACT" ]; then
+  kwriteconfig6 --file kactivitymanagerdrc --group main --key currentActivity "$ACT"
+  echo "atividade atual: $ACT"
+else
+  echo "aviso: nenhuma atividade encontrada; o Polonium pode não organizar as janelas"
+fi
+
 # Klassy com patches locais
 KLASSY_VER="$(cd "$SRC/klassy" && bash -c 'source PKGBUILD; echo "$pkgver-$pkgrel"')"
 if [ "$(pacman -Q klassy 2>/dev/null | awk '{print $2}')" != "$KLASSY_VER" ]; then
