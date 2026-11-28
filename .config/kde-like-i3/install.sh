@@ -37,6 +37,11 @@ kwriteconfig6 --file konsolerc --group LightDarkTheme --key SyncProfileWithSyste
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key LightThemeProfile "Gruvbox Light"
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "Gruvbox Dark"
 
+# mesma fonte e tamanho em todo o sistema (KDE, GTK, Konsole, fontconfig)
+link "$SRC/fontconfig/50-kde-like-i3.conf" "$HOME/.config/fontconfig/conf.d/50-kde-like-i3.conf"
+fc-cache -f >/dev/null 2>&1 || true
+"$SRC/bin/apply-fonts.sh"
+
 # nvim: watcher que envia SIGUSR1 aos nvim abertos quando o esquema de cores muda
 link "$SRC/bin/theme-watch.sh" "$HOME/.local/bin/kde-like-i3-theme-watch"
 link "$SRC/systemd/kde-like-i3-theme-watch.service" "$HOME/.config/systemd/user/kde-like-i3-theme-watch.service"
