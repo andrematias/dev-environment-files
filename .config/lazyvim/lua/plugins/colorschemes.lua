@@ -1,11 +1,14 @@
 return {
   -- INFO: gruvbox
+  { "ellisonleao/gruvbox.nvim", lazy = true },
+
+  -- INFO: vscode (mesmo tema do Konsole: VS Code Light/Dark)
   {
-    "ellisonleao/gruvbox.nvim",
+    "Mofiqul/vscode.nvim",
     lazy = true,
     init = function()
       -- segue o claro/escuro do KDE: lê o esquema de cores do sistema e ajusta 'background'
-      -- (o gruvbox usa a variante clara ou escura conforme 'background'). Atualiza ao iniciar,
+      -- (o vscode usa a variante clara ou escura conforme 'background'). Atualiza ao iniciar,
       -- ao ganhar foco e ao receber SIGUSR1 (enviado pelo kde-tile-theme-watch).
       local function sync_background()
         if vim.fn.executable("kreadconfig6") == 0 then
@@ -29,101 +32,15 @@ return {
     end,
   },
 
-  -- INFO: onedark
-  {
-    "navarasu/onedark.nvim",
-    priority = 1000,
-    config = function()
-      require("onedark").setup({
-        style = "darker",
-      })
-      -- require("onedark").load()
-    end,
-  },
+  -- temas que o LazyVim traz por padrão e não são usados
+  { "folke/tokyonight.nvim", enabled = false },
+  { "catppuccin/nvim", name = "catppuccin", enabled = false },
 
-  -- INFO: darkplus
-  { "martinsione/darkplus.nvim" },
-
-  --INFO: catppuccin
-  {
-    "catppuccin/nvim",
-    config = function()
-      require("catppuccin").setup({
-        flavour = "mocha", -- latte, frappe, macchiato, mocha
-        background = {
-          light = "latte",
-          dark = "mocha",
-        },
-        transparent_background = false, -- disables setting the background color.
-        float = {
-          transparent = false, -- enable transparent floating windows
-          solid = false, -- use solid styling for floating windows, see |winborder|
-        },
-        term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
-        dim_inactive = {
-          enabled = false, -- dims the background color of inactive window
-          shade = "dark",
-          percentage = 0.15, -- percentage of the shade to apply to the inactive window
-        },
-        no_italic = false, -- Force no italic
-        no_bold = false, -- Force no bold
-        no_underline = false, -- Force no underline
-        styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
-          comments = { "italic" }, -- Change the style of comments
-          conditionals = { "italic" },
-          loops = {},
-          functions = {},
-          keywords = {},
-          strings = {},
-          variables = {},
-          numbers = {},
-          booleans = {},
-          properties = {},
-          types = {},
-          operators = {},
-          -- miscs = {}, -- Uncomment to turn off hard-coded styles
-        },
-        lsp_styles = {
-          virtual_text = {
-            errors = { "italic" },
-            hints = { "italic" },
-            warnings = { "italic" },
-            information = { "italic" },
-            ok = { "italic" },
-          },
-          underlines = {
-            errors = { "underline" },
-            hints = { "underline" },
-            warnings = { "underline" },
-            information = { "underline" },
-            ok = { "underline" },
-          },
-          inlay_hints = {
-            background = true,
-          },
-        },
-        color_overrides = {},
-        custom_highlights = {},
-        default_integrations = true,
-        auto_integrations = false,
-        integrations = {
-          cmp = true,
-          gitsigns = true,
-          nvimtree = true,
-          notify = false,
-          mini = {
-            enabled = true,
-            indentscope_color = "",
-          },
-        },
-      })
-    end,
-  },
   -- INFO: apply theme with lazyvim
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "gruvbox",
+      colorscheme = "vscode",
     },
   },
 }
