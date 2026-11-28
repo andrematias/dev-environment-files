@@ -26,6 +26,8 @@ link "$SRC/kwin-scripts/polonium" "$HOME/.local/share/kwin/scripts/polonium"
 for d in "$SRC"/look-and-feel/*; do
   link "$d" "$HOME/.local/share/plasma/look-and-feel/$(basename "$d")"
 done
+# perfis, esquemas de cores e keytabs do Konsole
+link "$SRC/konsole" "$HOME/.local/share/konsole"
 
 # claro/escuro automático usando os temas globais com Klassy (o Breeze trocaria a decoração)
 kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-like-i3-light.desktop
@@ -38,6 +40,7 @@ kwriteconfig6 --file konsolerc --group LightDarkTheme --key LightThemeProfile "G
 kwriteconfig6 --file konsolerc --group LightDarkTheme --key DarkThemeProfile "Gruvbox Dark"
 
 # mesma fonte e tamanho em todo o sistema (KDE, GTK, Konsole, fontconfig)
+pacman -Q ttf-iosevkaterm-nerd >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm ttf-iosevkaterm-nerd
 link "$SRC/fontconfig/50-kde-like-i3.conf" "$HOME/.config/fontconfig/conf.d/50-kde-like-i3.conf"
 fc-cache -f >/dev/null 2>&1 || true
 "$SRC/bin/apply-fonts.sh"
