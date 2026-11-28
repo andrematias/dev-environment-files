@@ -23,6 +23,14 @@ for f in "$SRC"/config/*; do
   link "$f" "$HOME/.config/$(basename "$f")"
 done
 link "$SRC/kwin-scripts/polonium" "$HOME/.local/share/kwin/scripts/polonium"
+for d in "$SRC"/look-and-feel/*; do
+  link "$d" "$HOME/.local/share/plasma/look-and-feel/$(basename "$d")"
+done
+
+# claro/escuro automático usando os temas globais com Klassy (o Breeze trocaria a decoração)
+kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel kde-like-i3-light.desktop
+kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel kde-like-i3-dark.desktop
+kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel true --notify
 
 # Klassy com patches locais
 KLASSY_VER="$(cd "$SRC/klassy" && bash -c 'source PKGBUILD; echo "$pkgver-$pkgrel"')"
