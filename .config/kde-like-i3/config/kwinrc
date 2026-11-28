@@ -38,6 +38,9 @@ poloniumEnabled=true
 slideEnabled=false
 
 [Script-polonium]
+DefaultEngine=1
+HalfKeepMaster=true
+HalfMiddleSplit=0.6
 KWinVersion=1
 UntileWindowCaptions=Program Error.*, Seer Console.*, .*Picture-in-Picture.*, .*YouTube Music.*, .*web\\.whatsapp\\.com.*, .*WhatsDesk.*, .*MicroSIP.*, Zoiper5
 UntileWindowClasses=.*pavucontrol.*, .*qalculate.*, .*exodus.*, .*lxappearance.*, .*isoimagewriter.*, .*ksnip.*, .*systemsettings.*, .*spectacle.*, .*kmix.*, .*klipper.*, .*plasmoidviewer.*, .*[Zz]oiper.*
@@ -56,7 +59,7 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 
 [Tiling][076aea8b-421b-4ddf-bb7e-a71993c0249d][637f0e40-5027-4ad7-944d-16d6b5e29246]
 padding=8
-tiles={"layoutDirection":"horizontal","tiles":[{"width":0.5},{"width":0.5}]}
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.6},{"layoutDirection":"vertical","tiles":[{"height":0.3333333333333333},{"height":0.3333333333333333},{"height":0.33333333333333337}],"width":0.4}]}
 
 [Tiling][0b9e3b5f-4506-4c74-a3dd-afffa604b403][]
 padding=4
