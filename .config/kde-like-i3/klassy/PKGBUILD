@@ -10,7 +10,7 @@
 
 pkgname=klassy
 pkgver=6.7.3
-pkgrel=2
+pkgrel=3
 pkgdesc='Klassy window decoration (fonte local com patches do kde-like-i3)'
 arch=(x86_64)
 url="https://github.com/paulmcauley/klassy"

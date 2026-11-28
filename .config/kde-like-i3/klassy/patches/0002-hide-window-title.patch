@@ -1,0 +1,13 @@
+# Não desenha o título da janela na barra (a barra e os botões continuam).
+--- a/kdecoration/breezedecoration.cpp	2026-11-28 12:33:31.752321533 -0300
++++ b/kdecoration/breezedecoration.cpp	2026-11-28 12:33:31.761039512 -0300
+@@ -1528,7 +1528,8 @@
+     const auto [maxCaptionRectangle, alignment] = captionRect();
+     const QString caption = painter->fontMetrics().elidedText(c->caption(), Qt::ElideMiddle, maxCaptionRectangle.width());
+     QRectF captionBoundingRect;
+-    painter->drawText(maxCaptionRectangle, alignment | Qt::TextSingleLine, caption, &captionBoundingRect);
++    // kde-like-i3: título da janela não é desenhado
++    Q_UNUSED(caption);
+ 
+     // draw underline
+     if (m_internalSettings->underlineTitle() && c->isActive()) {
