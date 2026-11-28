@@ -1,0 +1,6 @@
+[Keyboard]
+RepeatDelay=200
+RepeatRate=50
+
+[Mouse]
+X11LibInputXAccelProfileFlat=true

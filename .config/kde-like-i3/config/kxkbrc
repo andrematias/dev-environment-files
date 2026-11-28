@@ -1,0 +1,6 @@
+[Layout]
+LayoutList=us
+Model=pc86
+Options=terminate:ctrl_alt_bksp,ctrl:nocaps,compose:ralt
+ResetOldOptions=true
+Use=true

@@ -1,0 +1,46 @@
+[General]
+Order=i3-whatsapp,i3-whatsdesk,i3-discord,i3-ytmusic,i3-pip
+
+[i3-discord]
+Description=i3: discord -> ws9
+desktops=be6cd86b-d607-4a05-8851-48cda5a9b2ff
+desktopsrule=3
+types=1
+wmclass=discord
+wmclassmatch=2
+
+[i3-pip]
+Description=i3: Picture-in-Picture sticky
+above=true
+aboverule=2
+title=Picture-in-Picture
+titlematch=2
+types=1
+
+[i3-whatsapp]
+Description=i3: web.whatsapp.com -> ws9 1000x800
+desktops=be6cd86b-d607-4a05-8851-48cda5a9b2ff
+desktopsrule=3
+size=1000,800
+sizerule=3
+title=web.whatsapp.com
+titlematch=2
+types=1
+
+[i3-whatsdesk]
+Description=i3: WhatsDesk -> ws9 1000x800
+desktops=be6cd86b-d607-4a05-8851-48cda5a9b2ff
+desktopsrule=3
+size=1000,800
+sizerule=3
+title=WhatsDesk
+titlematch=2
+types=1
+
+[i3-ytmusic]
+Description=i3: YouTube Music 500x900
+size=500,900
+sizerule=3
+title=YouTube Music
+titlematch=2
+types=1
