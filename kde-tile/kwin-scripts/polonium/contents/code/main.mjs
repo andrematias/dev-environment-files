@@ -1757,7 +1757,10 @@ var WindowHandler = class {
     this.window.tileChanged.connect(this.tileChanged.bind(this));
   }
   startTiled() {
-    if (this.window.specialWindow || !config().tilePopups && (this.window.popupWindow || this.window.transient)) {
+    // kde-tile: diálogos, utilitários, splash, modais e janelas de tamanho fixo também ficam flutuando
+    const w = this.window;
+    const fixedSize = w.minSize.width > 0 && w.minSize.width === w.maxSize.width && w.minSize.height === w.maxSize.height;
+    if (w.specialWindow || !config().tilePopups && (w.popupWindow || w.transient || w.dialog || w.utility || w.splash || w.modal || fixedSize)) {
       return false;
     }
     if (!this.canBeTiled()) {
