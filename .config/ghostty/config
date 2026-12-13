@@ -64,6 +64,6 @@ unfocused-split-opacity = 1
 background-blur = true
 
 # shaders effects
-custom-shader = ~/.config/ghostty/shaders/grid.glsl
+# custom-shader = ~/.config/ghostty/shaders/grid.glsl
 # custom-shader = ~/.config/ghostty/shaders/cursor-effects/cursor_warp.glsl
-custom-shader-animation = always
+# custom-shader-animation = always

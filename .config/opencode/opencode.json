@@ -20,11 +20,11 @@
   "provider": {
     "ollama": {
       "models": {
-        "codellama:latest": {
-          "name": "Code Llama",
-          "tool_call": false,
-          "modalities": { "input": ["text"], "output": ["text"] },
-          "limit": { "context": 16384, "output": 4096 }
+        "phi4-mini:latest": {
+          "name": "phi4-mini:latest"
+        },
+        "gemma4:26b": {
+          "name": "gemma4:26b"
         },
         "phi4:latest": {
           "name": "Phi-4",
