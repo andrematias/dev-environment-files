@@ -23,7 +23,6 @@
         "qwen3.6-coder:latest": {
           "name": "Qwen3.6 35B-A3B (MLX)",
           "tool_call": true,
-          "reasoning": true,
           "modalities": { "input": ["text"], "output": ["text"] },
           "limit": { "context": 65536, "output": 16384 }
         },
