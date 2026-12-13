@@ -95,7 +95,10 @@
   "session": {
     "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "show"
+    "thinking": "hide"
   },
-  "animations": true
+  "animations": true,
+  "tabs": {
+    "mode": "off"
+  }
 }
