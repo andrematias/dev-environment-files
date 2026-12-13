@@ -20,8 +20,12 @@
   "provider": {
     "ollama": {
       "models": {
-        "phi4-mini:latest": {
-          "name": "phi4-mini:latest"
+        "qwen3.6-coder:latest": {
+          "name": "Qwen3.6 35B-A3B (MLX)",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 16384 }
         },
         "gemma4:26b": {
           "name": "gemma4:26b"
