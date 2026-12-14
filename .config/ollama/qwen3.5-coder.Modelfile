@@ -1,0 +1,4 @@
+# Qwen3.5 4B (Q4_K_M, 3.3 GB) para a GTX 1660 Ti (6 GB): cabe inteiro na VRAM com 32K de contexto.
+# O Ollama usa contexto curto por padrão, o que quebra o histórico e as tool calls do agente.
+FROM qwen3.5:4b-q4_K_M
+PARAMETER num_ctx 32768

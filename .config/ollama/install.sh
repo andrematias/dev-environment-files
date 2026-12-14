@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-# Configura o Qwen3.6 (MLX) no Ollama e libera mais memória para a GPU no macOS.
+# macOS: Qwen3.6 (MLX) no Ollama e mais memória para a GPU. Linux (GTX 1660 Ti, 6 GB): Qwen3.5 4B.
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if [ "$(uname)" = Linux ]; then
+  ollama pull qwen3.5:4b-q4_K_M
+  ollama create qwen3.5-coder -f "$DIR/qwen3.5-coder.Modelfile"
+  exit
+fi
+
 PLIST="com.andrematias.iogpu-wired-limit.plist"
 
 ollama pull qwen3.6:35b-a3b-coding-nvfp4
