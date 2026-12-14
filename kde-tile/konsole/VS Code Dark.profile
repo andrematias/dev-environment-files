@@ -1,6 +1,6 @@
 [Appearance]
 ColorScheme=VSCodeDark
-Font=IosevkaTerm Nerd Font Mono,13,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+Font=JetBrainsMonoNL Nerd Font Mono,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 
 [General]
 KeyBindings=claude-code
