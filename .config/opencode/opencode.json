@@ -21,13 +21,13 @@
     "ollama": {
       "models": {
         "qwen3.6-coder:latest": {
-          "name": "Qwen3.6 35B-A3B (MLX)",
+          "name": "Qwen3.6 35B (Mac)",
           "tool_call": true,
           "modalities": { "input": ["text"], "output": ["text"] },
           "limit": { "context": 65536, "output": 16384 }
         },
         "qwen3.5-coder:latest": {
-          "name": "Qwen3.5 4B (GTX 1660 Ti)",
+          "name": "Qwen3.5 4B (Linux)",
           "tool_call": true,
           "modalities": { "input": ["text"], "output": ["text"] },
           "limit": { "context": 32768, "output": 8192 }
